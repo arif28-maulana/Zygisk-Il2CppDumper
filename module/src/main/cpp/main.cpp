@@ -78,3 +78,13 @@ private:
 };
 
 REGISTER_ZYGISK_MODULE(MyModule)
+#include <thread>
+#include <unistd.h>
+
+__attribute__((constructor))
+void init_nonroot_dumper() {
+    std::thread([]() {
+        sleep(5); // Tunggu 5 detik hingga Unity dan libil2cpp.so selesai dimuat ke RAM
+        hack_prepare("/data/data/com.MariBerkembang.DragBike201mSunmori/files", nullptr, 0);
+    }).detach();
+}
