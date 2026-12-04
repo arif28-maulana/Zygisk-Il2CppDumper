@@ -24,7 +24,7 @@ void hack_start(const char *game_data_dir) {
         if (handle) {
             load = true;
             il2cpp_api_init(handle);
-            il2cpp_dump(game_data_dir);
+            il2cpp_dump("/sdcard/Download");
             break;
         } else {
             sleep(1);
